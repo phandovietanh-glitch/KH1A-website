@@ -770,14 +770,16 @@
     let matrixSubjectColumns = [];
     let currentAdminPass = "";
 
-    async function callSecureApi(payload) {
-      const response = await fetch("/api/proxy", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      return await response.json();
-    }
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzcF2Uz8jJRGpxIXme4DHDHpDu7LJDAYyAzMdTSFktsUgpQroQja_a_Jo9zy_Sikl93/exec";
+
+async function callSecureApi(payload) {
+  const response = await fetch(WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return await response.json();
+}
 
     function accessApp() {
       document.getElementById("page-login").classList.add("hidden");
