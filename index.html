@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Quản Lý & Tra Cứu Môn Học - Lớp KH1A</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* TRANG 1: CỬA SỔ TRUY CẬP */
+    #page-login {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #004085 0%, #0062cc 100%);
+      position: relative;
+      padding: 16px;
+    }
+    .login-card {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 38px 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .login-card h2 {
+      color: #0056b3;
+      margin-bottom: 8px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .login-card p {
+      color: #555;
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: #004085;
+    }
+
+    /* THANH HEADER NGANG TRÊN CÙNG */
+    .app-header {
+      background-color: #0056b3;
+      color: white;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-back-hub {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .btn-back-hub:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      background-color: #28a745;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-block;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-secondary:hover {
+      background-color: #218838;
+    }
+    .btn-logout {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-logout:hover {
+      background-color: #c82333;
+    }
+    .main-container {
+      padding: 25px 20px;
+      max-width: 1380px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* GIAO DIỆN TRA CỨU */
+    .lookup-header-box {
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .controls input, .controls select {
+      padding: 9px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      min-width: 240px;
+      outline: none;
+    }
+    .controls input:focus, .controls select:focus {
+      border-color: #0056b3;
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    .data-table th, .data-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    .data-table th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* BADGE QUA / CHƯA QUA MÔN */
+    .badge-pass {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #15803d;
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-fail {
+      display: inline-block;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .subject-chip {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* BẢNG MA TRẬN Ô TÍCH MÔN HỌC */
+    .matrix-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #edf2f7;
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+    .matrix-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .sticky-col-name {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #ffffff;
+      min-width: 195px;
+      max-width: 220px;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.06);
+    }
+    .matrix-table thead th.sticky-col-name {
+      z-index: 5;
+      background-color: #e2e8f0;
+    }
+    .matrix-prog-header {
+      min-width: 165px;
+      max-width: 210px;
+      text-align: center !important;
+      white-space: normal !important;
+      line-height: 1.35;
+      font-size: 12.5px !important;
+      background-color: #eff6ff !important;
+      color: #1e3a8a !important;
+    }
+    .matrix-check-cell {
+      text-align: center !important;
+      background-color: #fafcff;
+    }
+    .matrix-check-cell:hover {
+      background-color: #eff6ff;
+    }
+    .sheet-checkbox {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #16a34a;
+      vertical-align: middle;
+    }
+    .sheet-checkbox:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    /* TRANG QUẢN TRỊ NỘI BỘ */
+    .admin-banner {
+      background: linear-gradient(135deg, #004085 0%, #0062cc 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 6px 18px rgba(0, 86, 179, 0.16);
+    }
+    .admin-banner h2 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .admin-banner p {
+      font-size: 13.5px;
+      opacity: 0.9;
+    }
+    .admin-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .admin-input {
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .admin-input:focus {
+      border-color: #0056b3;
+    }
+    .btn-admin-add {
+      background: #28a745;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-admin-add:hover { background: #218838; }
+    .btn-admin-col {
+      background: #0056b3;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-admin-col:hover { background: #004085; }
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .btn-sm-blue { background: #e0f2fe; color: #0369a1; }
+    .btn-sm-blue:hover { background: #bae6fd; }
+    .btn-sm-red { background: #fee2e2; color: #b91c1c; }
+    .btn-sm-red:hover { background: #fecaca; }
+
+    /* HỘP THOẠI DARK THEME */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #18181c;
+      padding: 24px;
+      border-radius: 16px;
+      width: 420px;
+      max-width: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      border: 1px solid #2a2a30;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { margin: 0 0 8px 0; color: #ffffff; font-size: 18px; }
+    .modal-box p { font-size: 13px; color: #9ca3af; margin-bottom: 18px; }
+    .dark-field-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .dark-field-group label {
+      display: block;
+      color: #d1d5db;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .dark-input {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: #121214;
+      border: 1.5px solid #374151;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #ffffff;
+      outline: none;
+    }
+    .dark-input:focus {
+      border-color: #3b82f6;
+    }
+    .password-input-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .password-input-container input {
+      width: 100%;
+      padding: 12px 45px 12px 16px;
+      background-color: #121214;
+      border: 1.5px solid #3b82f6;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #ffffff;
+      outline: none;
+    }
+    .toggle-password-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      padding: 4px;
+    }
+    .toggle-password-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-modal-cancel {
+      padding: 9px 18px;
+      background: #2a2a30;
+      color: #ccc;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-modal-cancel:hover { background: #3a3a42; }
+    .btn-modal-confirm {
+      padding: 9px 18px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-modal-confirm:hover { background: #1d4ed8; }
+
+    .notify-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notify-icon.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      border: 1.5px solid rgba(34, 197, 94, 0.4);
+    }
+    .notify-icon.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1.5px solid rgba(239, 68, 68, 0.4);
+    }
+    .notify-actions {
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TRANG 1: CỬA SỔ TRUY CẬP -->
+  <div id="page-login">
+    <div class="login-card">
+      <div style="width: 72px; height: 72px; border-radius: 50%; background: #e8f1fc; color: #0056b3; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+        </svg>
+      </div>
+      <h2>QUẢN LÝ & TRA CỨU KẾT QUẢ MÔN HỌC</h2>
+      <p>Danh sách sinh viên lớp KH1A</p>
+      <button id="btnLoginAccess" onclick="accessApp()" class="btn-primary">Truy cập hệ thống</button>
+    </div>
+  </div>
+
+  <!-- KHUNG CHÍNH SAU KHI TRUY CẬP -->
+  <div id="app-content" class="hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <h3 style="margin: 0;">Tra Cứu Môn Học - Lớp KH1A</h3>
+        <button id="btnBackLookup" class="btn-back-hub hidden" onclick="openLookupPage()">← Về trang tra cứu</button>
+      </div>
+      
+      <div class="header-right">
+        <button onclick="openSheetProtected(event)" class="btn-secondary">➕ Nhập Dữ Liệu (Đánh dấu môn học)</button>
+        <button class="btn-logout" onclick="handleLogout()">Thoát</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- TRANG TRA CỨU KẾT QUẢ MÔN HỌC -->
+      <div id="page-lookup">
+        <div class="lookup-header-box">
+          <div class="controls">
+            <input type="text" id="searchInput" placeholder="Tìm theo Mã SV, Họ đệm hoặc Tên..." oninput="filterData()">
+            <select id="subjectFilterSelect" onchange="filterData()">
+              <option value="">-- Lọc theo môn học (Tất cả) --</option>
+            </select>
+            <select id="statusFilterSelect" onchange="filterData()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pass">Đã qua môn được chọn</option>
+              <option value="fail">Chưa qua môn được chọn</option>
+            </select>
+          </div>
+          <button class="btn-sm btn-sm-blue" onclick="loadData()" style="padding: 9px 14px;">↻ Làm mới dữ liệu</button>
+        </div>
+
+        <div id="loading-spinner" style="text-align: center; padding: 24px; font-weight: bold; color: #0056b3;">
+          Đang tải danh sách sinh viên và kết quả môn học...
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table hidden" id="dataTable">
+            <thead id="lookupTableHead">
+              <tr>
+                <th>TT</th>
+                <th>Mã sinh viên</th>
+                <th>Họ đệm</th>
+                <th>Tên</th>
+                <th>Ngày sinh</th>
+                <th>Lớp</th>
+                <th>Số môn đã qua</th>
+                <th>Các môn đã qua</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANG QUẢN TRỊ DỮ LIỆU NỘI BỘ (ĐÁNH DẤU QUA / CHƯA QUA MÔN) -->
+      <div id="page-admin" class="hidden">
+        <div class="admin-banner">
+          <div>
+            <h2>Hệ Thống Nhập & Đánh Dấu Kết Quả Môn Học</h2>
+            <p>Tích chọn (✔) vào ô tương ứng với môn học để đánh dấu <strong>Đã qua</strong>, bỏ tích là <strong>Chưa qua</strong>.</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-back-hub" style="background: rgba(255,255,255,0.25);" onclick="openChangePassModal()">🔑 Đổi mật khẩu</button>
+            <button class="btn-back-hub" onclick="openLookupPage()">← Về trang tra cứu</button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-toolbar">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+              <input type="text" id="adminMemberSearch" class="admin-input" placeholder="Tìm nhanh Mã SV, Họ đệm, Tên..." oninput="renderAdminMembers()" style="width: 270px;">
+              <button class="btn-sm btn-sm-blue" onclick="scrollMatrixToEnd()" style="padding: 9px 13px;" title="Cuộn nhanh sang các môn học mới nhất">⇥ Tới môn học mới nhất</button>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-sm btn-sm-blue" onclick="loadAdminMembers()" style="padding: 9px 13px;">↻ Tải lại</button>
+              <button class="btn-admin-col" onclick="openAddColumnModal()">+ Thêm cột môn học</button>
+              <button class="btn-admin-add" onclick="openMemberModal()">+ Thêm sinh viên</button>
+            </div>
+          </div>
+
+          <div class="table-responsive" id="matrixScrollContainer" style="max-height: 68vh; overflow: auto;">
+            <table class="matrix-table" id="adminMatrixTable">
+              <thead id="adminMatrixHead">
+                <tr>
+                  <th>TT</th>
+                  <th>Mã sinh viên</th>
+                  <th class="sticky-col-name">Họ và Tên</th>
+                  <th>Ngày sinh</th>
+                  <th>Lớp</th>
+                  <th>Đã qua</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminMembersBody">
+                <tr><td colspan="7" style="text-align:center;">Đang tải bảng danh sách sinh viên...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL NHẬP MẬT KHẨU QUẢN TRỊ -->
+  <div id="passwordModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Xác thực Quản trị</h3>
+      <p>Vui lòng nhập mật khẩu quản trị để mở bảng đánh dấu môn học:</p>
+      <div class="password-input-container">
+        <input type="password" id="customPasswordInput" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter') submitPasswordModal()">
+        <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility()" title="Hiện/Ẩn mật khẩu">
+          <svg id="eyeIcon" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closePasswordModal()" class="btn-modal-cancel">Hủy</button>
+        <button id="btnConfirmPass" onclick="submitPasswordModal()" class="btn-modal-confirm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM CỘT MÔN HỌC MỚI -->
+  <div id="addColumnModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Thêm Cột Môn Học Mới</h3>
+      <p>Hệ thống sẽ tạo thêm 1 cột môn học mới kèm sẵn ô tích (Qua / Chưa qua) cho toàn bộ sinh viên</p>
+
+      <div class="dark-field-group">
+        <label>Tên môn học *</label>
+        <input type="text" id="newMatrixColTitle" class="dark-input" placeholder="VD: Triết học Mác - Lênin" onkeydown="if(event.key==='Enter') submitAddMatrixColumn()">
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="closeAddColumnModal()" class="btn-modal-cancel">Hủy</button>
+        <button id="btnSaveMatrixCol" onclick="submitAddMatrixColumn()" class="btn-modal-confirm">Tạo cột môn học</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM / SỬA THÔNG TIN SINH VIÊN -->
+  <div id="memberFormModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="memberModalTitle">Thêm sinh viên mới</h3>
+      <p>Trạng thái qua môn được tự động tổng hợp từ các ô tích của từng môn học</p>
+      <input type="hidden" id="editMemberRowIndex">
+
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+        <div class="dark-field-group">
+          <label>TT</label>
+          <input type="text" id="mTT" class="dark-input" placeholder="VD: 41">
+        </div>
+        <div class="dark-field-group">
+          <label>Mã sinh viên *</label>
+          <input type="text" id="mMsv" class="dark-input" placeholder="VD: 254D4601089">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 10px;">
+        <div class="dark-field-group">
+          <label>Họ đệm *</label>
+          <input type="text" id="mHoDem" class="dark-input" placeholder="VD: LÊ PHÚC">
+        </div>
+        <div class="dark-field-group">
+          <label>Tên *</label>
+          <input type="text" id="mTen" class="dark-input" placeholder="VD: AN">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="dark-field-group">
+          <label>Ngày sinh</label>
+          <input type="text" id="mDob" class="dark-input" placeholder="VD: 21/05/2007">
+        </div>
+        <div class="dark-field-group">
+          <label>Lớp</label>
+          <input type="text" id="mLop" class="dark-input" placeholder="VD: KH1A" value="KH1A">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="closeMemberModal()" class="btn-modal-cancel">Hủy</button>
+        <button id="btnSaveMember" onclick="saveMemberData()" class="btn-modal-confirm">Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐỔI MẬT KHẨU QUẢN TRỊ -->
+  <div id="changePassModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Đổi Mật Khẩu Quản Trị</h3>
+      <p>Mật khẩu mới sẽ được cập nhật trực tiếp vào hệ thống</p>
+
+      <div class="dark-field-group">
+        <label>Mật khẩu hiện tại *</label>
+        <input type="password" id="oldAdminPassInput" class="dark-input" placeholder="Nhập mật khẩu đang dùng">
+      </div>
+      <div class="dark-field-group">
+        <label>Mật khẩu mới *</label>
+        <input type="password" id="newAdminPassInput" class="dark-input" placeholder="Nhập mật khẩu mới (ít nhất 4 ký tự)">
+      </div>
+      <div class="dark-field-group">
+        <label>Xác nhận mật khẩu mới *</label>
+        <input type="password" id="confirmNewAdminPassInput" class="dark-input" placeholder="Nhập lại mật khẩu mới" onkeydown="if(event.key==='Enter') submitChangeAdminPass()">
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="closeChangePassModal()" class="btn-modal-cancel">Hủy</button>
+        <button id="btnSubmitChangePass" onclick="submitChangeAdminPass()" class="btn-modal-confirm">Lưu mật khẩu mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG BÁO DARK THEME -->
+  <div id="notifyModal" class="modal-overlay hidden" onclick="if(event.target===this) closeNotifyModal()">
+    <div class="modal-box">
+      <div id="notifyIcon" class="notify-icon success"></div>
+      <h3 id="notifyTitle">Thông báo</h3>
+      <p id="notifyMessage" style="line-height: 1.5; font-size: 14px;"></p>
+      <div class="notify-actions">
+        <button type="button" id="btnCloseNotify" onclick="closeNotifyModal()" class="btn-modal-confirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let globalStudents = [];
+    let matrixSubjectColumns = [];
+    let currentAdminPass = "";
+
+    async function callSecureApi(payload) {
+      const response = await fetch("/api/proxy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      return await response.json();
+    }
+
+    function accessApp() {
+      document.getElementById("page-login").classList.add("hidden");
+      document.getElementById("app-content").classList.remove("hidden");
+      openLookupPage();
+    }
+
+    function openLookupPage() {
+      currentAdminPass = "";
+      document.getElementById("page-admin").classList.add("hidden");
+      document.getElementById("page-lookup").classList.remove("hidden");
+      document.getElementById("btnBackLookup").classList.add("hidden");
+      loadData();
+    }
+
+    function showNotifyModal(title, htmlMessage, type = "success") {
+      const modal = document.getElementById("notifyModal");
+      const iconBox = document.getElementById("notifyIcon");
+      document.getElementById("notifyTitle").textContent = title;
+      document.getElementById("notifyMessage").innerHTML = htmlMessage;
+
+      if (type === "success") {
+        iconBox.className = "notify-icon success";
+        iconBox.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      } else {
+        iconBox.className = "notify-icon error";
+        iconBox.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+      }
+
+      modal.classList.remove("hidden");
+      setTimeout(() => document.getElementById("btnCloseNotify").focus(), 50);
+    }
+
+    function closeNotifyModal() {
+      document.getElementById("notifyModal").classList.add("hidden");
+    }
+
+    function handleLogout() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("subjectFilterSelect").value = "";
+      document.getElementById("statusFilterSelect").value = "all";
+      currentAdminPass = "";
+
+      document.getElementById("app-content").classList.add("hidden");
+      document.getElementById("page-login").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // XÁC THỰC & MỞ TRANG QUẢN TRỊ NỘI BỘ
+    // =========================================================================
+    function openSheetProtected(event) {
+      if (event) event.preventDefault();
+      if (currentAdminPass) {
+        openAdminDashboard();
+        return;
+      }
+      const modal = document.getElementById("passwordModal");
+      const input = document.getElementById("customPasswordInput");
+      input.value = "";
+      input.type = "password";
+      document.getElementById("eyeIcon").innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("customPasswordInput");
+      const eyeIcon = document.getElementById("eyeIcon");
+      if (input.type === "password") {
+        input.type = "text";
+        eyeIcon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+      } else {
+        input.type = "password";
+        eyeIcon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+      }
+    }
+
+    async function submitPasswordModal() {
+      const inputPass = document.getElementById("customPasswordInput").value.trim();
+      if (!inputPass) {
+        showNotifyModal("Thiếu mật khẩu", "Vui lòng nhập mật khẩu quản trị!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnConfirmPass");
+      btn.disabled = true;
+      btn.textContent = "Đang kiểm tra...";
+
+      try {
+        const result = await callSecureApi({
+          action: "verifyDataPass",
+          pass: inputPass
+        });
+
+        if (result.status === "success") {
+          currentAdminPass = inputPass;
+          closePasswordModal();
+          openAdminDashboard();
+        } else {
+          showNotifyModal("Sai mật khẩu", result.message || "Bạn không có quyền truy cập trang Nhập Dữ Liệu.", "error");
+        }
+      } catch (error) {
+        showNotifyModal("Lỗi kết nối", "Không thể kết nối đến máy chủ để xác thực mật khẩu!", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Xác nhận";
+      }
+    }
+
+    function openChangePassModal() {
+      document.getElementById("oldAdminPassInput").value = "";
+      document.getElementById("newAdminPassInput").value = "";
+      document.getElementById("confirmNewAdminPassInput").value = "";
+      document.getElementById("changePassModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("oldAdminPassInput").focus(), 100);
+    }
+
+    function closeChangePassModal() {
+      document.getElementById("changePassModal").classList.add("hidden");
+    }
+
+    async function submitChangeAdminPass() {
+      const oldPass = document.getElementById("oldAdminPassInput").value.trim();
+      const newPass = document.getElementById("newAdminPassInput").value.trim();
+      const confirmPass = document.getElementById("confirmNewAdminPassInput").value.trim();
+
+      if (!oldPass || !newPass || !confirmPass) {
+        showNotifyModal("Thiếu thông tin", "Vui lòng điền đầy đủ cả 3 ô mật khẩu!", "error");
+        return;
+      }
+      if (newPass.length < 4) {
+        showNotifyModal("Mật khẩu quá ngắn", "Mật khẩu mới phải có ít nhất 4 ký tự!", "error");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showNotifyModal("Không khớp", "Mật khẩu xác nhận không trùng với mật khẩu mới!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitChangePass");
+      btn.disabled = true;
+      btn.textContent = "Đang cập nhật...";
+
+      try {
+        const res = await callSecureApi({
+          action: "adminChangePassword",
+          adminPass: oldPass,
+          newPass: newPass
+        });
+
+        if (res.status === "success") {
+          currentAdminPass = newPass;
+          closeChangePassModal();
+          showNotifyModal("Thành công", "Mật khẩu quản trị đã được đổi! Lần đăng nhập sau hãy sử dụng mật khẩu mới.", "success");
+        } else {
+          showNotifyModal("Thất bại", res.message || "Không thể đổi mật khẩu!", "error");
+        }
+      } catch (e) {
+        showNotifyModal("Lỗi kết nối", "Không thể kết nối đến máy chủ!", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Lưu mật khẩu mới";
+      }
+    }
+
+    function openAdminDashboard() {
+      document.getElementById("page-lookup").classList.add("hidden");
+      document.getElementById("page-admin").classList.remove("hidden");
+      document.getElementById("btnBackLookup").classList.remove("hidden");
+      loadAdminMembers();
+    }
+
+    // =========================================================================
+    // MA TRẬN ĐÁNH DẤU MÔN HỌC (QUA / CHƯA QUA)
+    // =========================================================================
+    async function loadAdminMembers() {
+      const tbody = document.getElementById("adminMembersBody");
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Đang tải danh sách sinh viên và các cột môn học...</td></tr>`;
+
+      try {
+        const result = await callSecureApi({});
+        if (result.status === "success") {
+          globalStudents = result.data || [];
+          matrixSubjectColumns = result.subjectColumns || result.programColumns || [];
+          renderAdminMembers();
+        }
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">Lỗi tải dữ liệu sinh viên!</td></tr>`;
+      }
+    }
+
+    function renderAdminMembers() {
+      const thead = document.getElementById("adminMatrixHead");
+      const tbody = document.getElementById("adminMembersBody");
+      const keyword = (document.getElementById("adminMemberSearch").value || "").toLowerCase().trim();
+
+      let subjHeadersHtml = "";
+      matrixSubjectColumns.forEach(col => {
+        subjHeadersHtml += `
+          <th class="matrix-prog-header">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+              <span>${escapeHtml(col.title)}</span>
+              <button type="button" class="btn-sm btn-sm-red" style="padding: 2px 7px; font-size: 11px; margin: 0;"
+                onclick="deleteMatrixColumn(${col.colIndex}, '${escapeHtml(col.title).replace(/'/g, "\\'")}')" title="Xóa cột môn học này">✕ Xóa môn</button>
+            </div>
+          </th>`;
+      });
+
+      thead.innerHTML = `
+        <tr>
+          <th style="text-align:center;">TT</th>
+          <th>Mã sinh viên</th>
+          <th class="sticky-col-name">Họ và Tên</th>
+          <th>Ngày sinh</th>
+          <th>Lớp</th>
+          <th style="text-align:center;">Số môn qua</th>
+          ${subjHeadersHtml}
+          <th style="text-align:center;">Thao tác</th>
+        </tr>
+      `;
+
+      const filtered = globalStudents.filter(item => {
+        const fullName = `${item.hoDem || ""} ${item.ten || ""}`.toLowerCase();
+        return fullName.includes(keyword) ||
+               (item.msv || "").toLowerCase().includes(keyword) ||
+               (item.lop || "").toLowerCase().includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${7 + matrixSubjectColumns.length}" style="text-align:center;">Không có sinh viên nào phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      filtered.forEach(item => {
+        const fullName = `${item.hoDem || ""} ${item.ten || ""}`.trim();
+        let passedCount = 0;
+        let checkCellsHtml = "";
+
+        matrixSubjectColumns.forEach(col => {
+          const isPassed = item.checks && item.checks[col.colIndex] === true;
+          if (isPassed) passedCount++;
+          checkCellsHtml += `
+            <td class="matrix-check-cell">
+              <label style="display:inline-flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer;">
+                <input type="checkbox" class="sheet-checkbox" ${isPassed ? "checked" : ""}
+                  onchange="handleToggleMatrixCheckbox(this, ${item.rowIndex}, ${col.colIndex})">
+                <span id="status-lbl-${item.rowIndex}-${col.colIndex}" style="font-size:11px; font-weight:700; color:${isPassed ? '#15803d' : '#94a3b8'};">
+                  ${isPassed ? "Qua" : "Chưa qua"}
+                </span>
+              </label>
+            </td>
+          `;
+        });
+
+        const studentPayload = {
+          rowIndex: item.rowIndex,
+          tt: item.tt || "",
+          msv: item.msv || "",
+          hoDem: item.hoDem || "",
+          ten: item.ten || "",
+          dob: item.dob || "",
+          lop: item.lop || ""
+        };
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align:center;">${escapeHtml(item.tt)}</td>
+          <td style="white-space:nowrap;">${escapeHtml(item.msv)}</td>
+          <td class="sticky-col-name"><strong>${escapeHtml(fullName)}</strong></td>
+          <td style="white-space:nowrap;">${escapeHtml(item.dob)}</td>
+          <td>${escapeHtml(item.lop)}</td>
+          <td id="pts-cell-${item.rowIndex}" style="text-align:center; font-weight:700; color:#0056b3;">${passedCount}/${matrixSubjectColumns.length}</td>
+          ${checkCellsHtml}
+          <td style="white-space: nowrap; text-align:center;">
+            <button class="btn-sm btn-sm-blue" onclick='openMemberModal(${JSON.stringify(studentPayload).replace(/'/g, "&#39;")})'>Sửa</button>
+            <button class="btn-sm btn-sm-red" onclick="deleteAdminMember(${item.rowIndex}, '${escapeHtml(fullName).replace(/'/g, "\\'")}')">Xóa</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handleToggleMatrixCheckbox(checkboxEl, rowIndex, colIndex) {
+      const isChecked = checkboxEl.checked;
+      checkboxEl.disabled = true;
+
+      try {
+        const res = await callSecureApi({
+          action: "adminToggleMatrixCell",
+          adminPass: currentAdminPass,
+          rowIndex: rowIndex,
+          colIndex: colIndex,
+          checked: isChecked
+        });
+
+        if (res.status === "success") {
+          const targetItem = globalStudents.find(x => x.rowIndex === rowIndex);
+          if (targetItem) {
+            if (!targetItem.checks) targetItem.checks = {};
+            targetItem.checks[colIndex] = isChecked;
+
+            let passedCount = 0;
+            matrixSubjectColumns.forEach(col => {
+              if (targetItem.checks[col.colIndex] === true) passedCount++;
+            });
+            const ptsCell = document.getElementById(`pts-cell-${rowIndex}`);
+            if (ptsCell) ptsCell.textContent = `${passedCount}/${matrixSubjectColumns.length}`;
+          }
+
+          const lbl = document.getElementById(`status-lbl-${rowIndex}-${colIndex}`);
+          if (lbl) {
+            lbl.textContent = isChecked ? "Qua" : "Chưa qua";
+            lbl.style.color = isChecked ? "#15803d" : "#94a3b8";
+          }
+        } else {
+          checkboxEl.checked = !isChecked;
+          showNotifyModal("Lỗi", res.message || "Không thể cập nhật trạng thái môn học!", "error");
+        }
+      } catch (e) {
+        checkboxEl.checked = !isChecked;
+        showNotifyModal("Lỗi kết nối", "Không thể kết nối máy chủ để lưu dữ liệu!", "error");
+      } finally {
+        checkboxEl.disabled = false;
+      }
+    }
+
+    function scrollMatrixToEnd() {
+      const box = document.getElementById("matrixScrollContainer");
+      box.scrollTo({ left: box.scrollWidth, behavior: "smooth" });
+    }
+
+    function openAddColumnModal() {
+      document.getElementById("newMatrixColTitle").value = "";
+      document.getElementById("addColumnModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("newMatrixColTitle").focus(), 100);
+    }
+
+    function closeAddColumnModal() {
+      document.getElementById("addColumnModal").classList.add("hidden");
+    }
+
+    async function submitAddMatrixColumn() {
+      const colTitle = document.getElementById("newMatrixColTitle").value.trim();
+      if (!colTitle) {
+        showNotifyModal("Thiếu thông tin", "Vui lòng nhập tên môn học cho cột mới!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnSaveMatrixCol");
+      btn.disabled = true;
+      btn.textContent = "Đang tạo cột...";
+
+      try {
+        const res = await callSecureApi({
+          action: "adminAddMatrixColumn",
+          adminPass: currentAdminPass,
+          colTitle: colTitle
+        });
+
+        if (res.status === "success") {
+          closeAddColumnModal();
+          showNotifyModal("Thành công", res.message, "success");
+          await loadAdminMembers();
+          setTimeout(scrollMatrixToEnd, 200);
+        } else {
+          showNotifyModal("Lỗi", res.message || "Không thể thêm cột môn học!", "error");
+        }
+      } catch (e) {
+        showNotifyModal("Lỗi kết nối", "Không thể kết nối đến máy chủ!", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tạo cột môn học";
+      }
+    }
+
+    async function deleteMatrixColumn(colIndex, colTitle) {
+      if (!confirm(`Bạn có chắc chắn muốn XÓA VĨNH VIỄN cột môn học "${colTitle}" và toàn bộ dữ liệu đánh dấu của môn này không?`)) return;
+
+      try {
+        const res = await callSecureApi({
+          action: "adminDeleteMatrixColumn",
+          adminPass: currentAdminPass,
+          colIndex: colIndex
+        });
+
+        if (res.status === "success") {
+          showNotifyModal("Đã xóa cột", res.message, "success");
+          loadAdminMembers();
+        } else {
+          showNotifyModal("Lỗi", res.message || "Không thể xóa cột môn học!", "error");
+        }
+      } catch (e) {
+        showNotifyModal("Lỗi kết nối", "Không thể kết nối đến máy chủ!", "error");
+      }
+    }
+
+    function openMemberModal(student = null) {
+      if (student) {
+        document.getElementById("memberModalTitle").textContent = "Cập nhật thông tin sinh viên";
+        document.getElementById("editMemberRowIndex").value = student.rowIndex;
+        document.getElementById("mTT").value = student.tt || "";
+        document.getElementById("mMsv").value = student.msv || "";
+        document.getElementById("mHoDem").value = student.hoDem || "";
+        document.getElementById("mTen").value = student.ten || "";
+        document.getElementById("mDob").value = student.dob || "";
+        document.getElementById("mLop").value = student.lop || "";
+      } else {
+        document.getElementById("memberModalTitle").textContent = "Thêm sinh viên mới";
+        document.getElementById("editMemberRowIndex").value = "";
+        document.getElementById("mTT").value = globalStudents.length + 1;
+        document.getElementById("mMsv").value = "";
+        document.getElementById("mHoDem").value = "";
+        document.getElementById("mTen").value = "";
+        document.getElementById("mDob").value = "";
+        document.getElementById("mLop").value = "KH1A";
+      }
+      document.getElementById("memberFormModal").classList.remove("hidden");
+    }
+
+    function closeMemberModal() {
+      document.getElementById("memberFormModal").classList.add("hidden");
+    }
+
+    async function saveMemberData() {
+      const msv = document.getElementById("mMsv").value.trim();
+      const hoDem = document.getElementById("mHoDem").value.trim();
+      const ten = document.getElementById("mTen").value.trim();
+
+      if (!msv || !hoDem || !ten) {
+        showNotifyModal("Thiếu thông tin", "Vui lòng nhập đầy đủ Mã sinh viên, Họ đệm và Tên!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnSaveMember");
+      btn.disabled = true;
+      btn.textContent = "Đang lưu...";
+
+      try {
+        const res = await callSecureApi({
+          action: "adminSaveStudent",
+          adminPass: currentAdminPass,
+          rowIndex: document.getElementById("editMemberRowIndex").value,
+          tt: document.getElementById("mTT").value.trim(),
+          msv: msv,
+          hoDem: hoDem,
+          ten: ten,
+          dob: document.getElementById("mDob").value.trim(),
+          lop: document.getElementById("mLop").value.trim()
+        });
+
+        if (res.status === "success") {
+          closeMemberModal();
+          showNotifyModal("Thành công", res.message, "success");
+          loadAdminMembers();
+        } else {
+          showNotifyModal("Lỗi", res.message, "error");
+        }
+      } catch (e) {
+        showNotifyModal("Lỗi kết nối", "Không thể lưu thông tin sinh viên!", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Lưu thông tin";
+      }
+    }
+
+    async function deleteAdminMember(rowIndex, name) {
+      if (!confirm(`Bạn có chắc muốn xóa sinh viên "${name}" khỏi danh sách?`)) return;
+
+      try {
+        const res = await callSecureApi({
+          action: "adminDeleteMember",
+          adminPass: currentAdminPass,
+          rowIndex: rowIndex
+        });
+
+        if (res.status === "success") {
+          showNotifyModal("Đã xóa", res.message, "success");
+          loadAdminMembers();
+        } else {
+          showNotifyModal("Lỗi", res.message, "error");
+        }
+      } catch (e) {
+        showNotifyModal("Lỗi kết nối", "Không thể xóa sinh viên!", "error");
+      }
+    }
+
+    // =========================================================================
+    // TRA CỨU CÔNG KHAI KẾT QUẢ MÔN HỌC
+    // =========================================================================
+    async function loadData() {
+      const spinner = document.getElementById("loading-spinner");
+      const table = document.getElementById("dataTable");
+      spinner.style.display = "block";
+      table.classList.add("hidden");
+
+      try {
+        const result = await callSecureApi({});
+        if (result.status === "success") {
+          globalStudents = result.data || [];
+          matrixSubjectColumns = result.subjectColumns || result.programColumns || [];
+          populateSubjectFilter();
+          renderLookupTable(globalStudents);
+        }
+      } catch (err) {
+        console.error("Lỗi tải dữ liệu:", err);
+      } finally {
+        spinner.style.display = "none";
+        table.classList.remove("hidden");
+      }
+    }
+
+    function populateSubjectFilter() {
+      const select = document.getElementById("subjectFilterSelect");
+      const currentVal = select.value;
+      select.innerHTML = `<option value="">-- Lọc theo môn học (Tất cả) --</option>`;
+      matrixSubjectColumns.forEach(col => {
+        const opt = document.createElement("option");
+        opt.value = col.colIndex;
+        opt.textContent = col.title;
+        select.appendChild(opt);
+      });
+      select.value = currentVal;
+    }
+
+    function renderLookupTable(data) {
+      const thead = document.getElementById("lookupTableHead");
+      const tbody = document.getElementById("tableBody");
+      const selectedSubjCol = document.getElementById("subjectFilterSelect").value;
+
+      // Nếu người dùng chọn lọc 1 môn cụ thể thì hiển thị thêm cột Trạng thái môn đó
+      let extraSubjHeader = "";
+      if (selectedSubjCol) {
+        const foundCol = matrixSubjectColumns.find(c => String(c.colIndex) === String(selectedSubjCol));
+        extraSubjHeader = `<th>Trạng thái: ${escapeHtml(foundCol ? foundCol.title : "Môn học")}</th>`;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th>TT</th>
+          <th>Mã sinh viên</th>
+          <th>Họ đệm</th>
+          <th>Tên</th>
+          <th>Ngày sinh</th>
+          <th>Lớp</th>
+          ${extraSubjHeader}
+          <th style="text-align:center;">Số môn đã qua</th>
+          <th>Danh sách môn đã qua</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = "";
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${selectedSubjCol ? 9 : 8}" style="text-align:center;">Không tìm thấy sinh viên phù hợp.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        let passedSubjects = [];
+        matrixSubjectColumns.forEach(col => {
+          if (item.checks && item.checks[col.colIndex] === true) {
+            passedSubjects.push(col.title);
+          }
+        });
+
+        const passedHtml = passedSubjects.length > 0
+          ? passedSubjects.map(s => `<span class="subject-chip">${escapeHtml(s)}</span>`).join("")
+          : `<span style="color:#94a3b8; font-style:italic;">Chưa qua môn nào</span>`;
+
+        let extraSubjCell = "";
+        if (selectedSubjCol) {
+          const isPassedSelected = item.checks && item.checks[selectedSubjCol] === true;
+          extraSubjCell = `<td>${isPassedSelected ? '<span class="badge-pass">Đã qua</span>' : '<span class="badge-fail">Chưa qua</span>'}</td>`;
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(item.tt)}</td>
+          <td><strong>${escapeHtml(item.msv)}</strong></td>
+          <td>${escapeHtml(item.hoDem)}</td>
+          <td><strong>${escapeHtml(item.ten)}</strong></td>
+          <td>${escapeHtml(item.dob)}</td>
+          <td>${escapeHtml(item.lop)}</td>
+          ${extraSubjCell}
+          <td style="text-align:center; font-weight:700; color:#0056b3;">${passedSubjects.length}/${matrixSubjectColumns.length}</td>
+          <td>${passedHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterData() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+      const selectedSubjCol = document.getElementById("subjectFilterSelect").value;
+      const statusFilter = document.getElementById("statusFilterSelect").value;
+
+      const filtered = globalStudents.filter(item => {
+        const fullName = `${item.hoDem || ""} ${item.ten || ""}`.toLowerCase();
+        const matchesKeyword = fullName.includes(keyword) || (item.msv || "").toLowerCase().includes(keyword);
+
+        let matchesStatus = true;
+        if (selectedSubjCol && statusFilter !== "all") {
+          const isPassed = item.checks && item.checks[selectedSubjCol] === true;
+          if (statusFilter === "pass") matchesStatus = isPassed;
+          if (statusFilter === "fail") matchesStatus = !isPassed;
+        }
+
+        return matchesKeyword && matchesStatus;
+      });
+
+      renderLookupTable(filtered);
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return "";
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
